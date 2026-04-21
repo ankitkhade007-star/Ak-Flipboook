@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shadows+Into+Light&family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --font-display: "Shadows Into Light", cursive;
+  --font-accent: "Dancing Script", cursive;
+  
+  --color-brand-indigo: #4f46e2;
+  --color-brand-pink: #d81b60;
+  --color-brand-purple: #4a0072;
+  --color-bg-dark: #0A0B10;
+  --color-page-bg: #FDFBF7;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-gray-200 font-sans min-h-screen antialiased transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .glass-immersive {
+    @apply bg-black/30 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+  
+  .glass-control {
+    @apply bg-black/40 backdrop-blur-2xl border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)];
+  }
+
+  .glow-indigo {
+    @apply shadow-[0_0_20px_rgba(79,70,229,0.3)];
+  }
+  
+  .book-page-shadow {
+    @apply shadow-[0_20px_50px_rgba(0,0,0,0.3)];
+  }
+}

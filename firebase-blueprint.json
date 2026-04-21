@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Book": {
+      "title": "Book",
+      "description": "Information about a book in the library",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "category": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "pdfUrl"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Reading progress for a user on a specific book",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "lastPage": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "lastPage"]
+    }
+  },
+  "firestore": {
+    "/books": {
+      "schema": "Book",
+      "description": "Public library of books"
+    },
+    "/users/{userId}/progress": {
+      "schema": "UserProgress",
+      "description": "Personalized reading progress for each user"
+    }
+  }
+}
